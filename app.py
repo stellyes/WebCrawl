@@ -10,6 +10,7 @@ import uuid
 from datetime import datetime
 from typing import Optional, Dict, List, Any
 import os
+import hashlib
 
 # Import utilities
 try:
@@ -28,6 +29,75 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
+
+
+# Authentication Configuration
+def get_password_hash():
+    """Get the password hash from environment or use default."""
+    # Default password is "admin" - CHANGE THIS!
+    default_hash = "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918"  # SHA256 of "admin"
+    return os.environ.get('APP_PASSWORD_HASH', default_hash)
+
+
+def hash_password(password: str) -> str:
+    """Hash a password using SHA256."""
+    return hashlib.sha256(password.encode()).hexdigest()
+
+
+def check_password():
+    """Returns True if the user has entered the correct password."""
+
+    def password_entered():
+        """Checks whether a password entered by the user is correct."""
+        if hash_password(st.session_state["password"]) == get_password_hash():
+            st.session_state["password_correct"] = True
+            del st.session_state["password"]  # Don't store the password
+        else:
+            st.session_state["password_correct"] = False
+
+    # Return True if password is validated
+    if st.session_state.get("password_correct", False):
+        return True
+
+    # Show login form
+    st.markdown('<h1 class="main-header">🔐 Web Crawler Login</h1>', unsafe_allow_html=True)
+    st.markdown('<p class="sub-header">Enter Password to Access</p>', unsafe_allow_html=True)
+
+    st.markdown("---")
+
+    col1, col2, col3 = st.columns([1, 2, 1])
+
+    with col2:
+        st.markdown("""
+        <div style="
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 3rem;
+        ">
+        """, unsafe_allow_html=True)
+
+        st.text_input(
+            "Password",
+            type="password",
+            on_change=password_entered,
+            key="password",
+            placeholder="Enter your password"
+        )
+
+        if "password_correct" in st.session_state and not st.session_state["password_correct"]:
+            st.error("😕 Password incorrect. Please try again.")
+
+        st.markdown("</div>", unsafe_allow_html=True)
+
+        st.markdown("""
+        <div style="text-align: center; margin-top: 2rem; color: var(--text-muted); font-size: 0.85rem;">
+            <p>🔒 Secure access to Web Crawler Task Manager</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    return False
 
 # Custom CSS for distinctive styling
 st.markdown("""
@@ -689,6 +759,10 @@ def render_json_preview():
 
 def main():
     """Main application entry point."""
+    # Check authentication first
+    if not check_password():
+        st.stop()  # Stop execution if not authenticated
+
     # Header
     st.markdown('<h1 class="main-header">🕷️ Web Crawler Task Manager</h1>', unsafe_allow_html=True)
     st.markdown('<p class="sub-header">AWS Serverless Web Automation</p>', unsafe_allow_html=True)
@@ -697,7 +771,14 @@ def main():
     # Sidebar - Configuration
     with st.sidebar:
         st.markdown("## ⚙️ Configuration")
-        
+
+        # Logout button
+        if st.button("🚪 Logout", use_container_width=True):
+            st.session_state["password_correct"] = False
+            st.rerun()
+
+        st.markdown("---")
+
         # AWS Configuration
         with st.expander("🔧 AWS Settings", expanded=True):
             bucket_name = st.text_input(
