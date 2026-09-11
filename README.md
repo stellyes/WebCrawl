@@ -1,21 +1,21 @@
-# 🕷️ Web Crawler Task Manager
+# Web Crawler Task Manager
 
-A beautiful Streamlit application for managing AWS Serverless Web Crawler tasks. Build, save, and run web automation workflows with an intuitive visual interface.
+A Streamlit application for managing AWS Serverless Web Crawler tasks. Build, save, and run web automation workflows with an intuitive visual interface.
 
 ![Python](https://img.shields.io/badge/Python-3.12+-blue)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.28+-red)
 ![AWS](https://img.shields.io/badge/AWS-Serverless-orange)
 
-## ✨ Features
+## Features
 
-- **🌐 Website Preview**: Load and preview target websites in an embedded iframe
-- **📝 Visual Action Builder**: Build automation workflows without writing code
-- **💾 Preset Management**: Save action chains to AWS S3 as reusable presets
-- **🚀 One-Click Execution**: Run tasks by selecting a preset and clicking "Run"
-- **📊 JSON Preview**: View and download task configurations in JSON format
-- **🎨 Modern UI**: Dark theme with smooth animations and intuitive design
+- **Website Preview**: Load and preview target websites in an embedded iframe
+- **Visual Action Builder**: Build automation workflows without writing code
+- **Preset Management**: Save action chains to AWS S3 as reusable presets
+- **One-Click Execution**: Run tasks by selecting a preset and clicking "Run"
+- **JSON Preview**: View and download task configurations in JSON format
+- **Modern UI**: Dark theme with smooth animations and intuitive design
 
-## 🖼️ Screenshots
+##  Screenshots
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -36,10 +36,11 @@ A beautiful Streamlit application for managing AWS Serverless Web Crawler tasks.
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
+- ![AWS-Lambda-Crawler install](https://github.com/stellyes/AWS-Lambda-Crawler)
 - Python 3.12+
 - AWS Account with configured credentials
 - AWS CLI installed and configured
@@ -77,7 +78,7 @@ streamlit run app.py
 
 The app will open at `http://localhost:8501`
 
-## 📖 User Guide
+## User Guide
 
 ### 1. Configure AWS Settings
 
@@ -111,7 +112,7 @@ Click "Save Current as Preset" in the sidebar to save your action chain to S3.
 
 Go to the "Presets" tab, select a preset, and click "Run" to submit the task to your SQS queue.
 
-## 🔧 Supported Actions
+## Supported Actions
 
 ### Click
 ```json
@@ -160,17 +161,7 @@ Go to the "Presets" tab, select a preset, and click "Run" to submit the task to 
 }
 ```
 
-### Login
-```json
-{
-  "type": "login",
-  "username_xpath": "//input[@id='email']",
-  "password_xpath": "//input[@id='password']",
-  "submit_xpath": "//button[@type='submit']"
-}
-```
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 crawler-app/
@@ -180,7 +171,7 @@ crawler-app/
 └── README.md           # This file
 ```
 
-## 🔐 Security Notes
+## Security Notes
 
 1. **Credentials**: Login credentials are stored in AWS Secrets Manager, not in the app
 2. **IAM Roles**: Ensure your AWS credentials have minimal required permissions
@@ -216,7 +207,7 @@ crawler-app/
 }
 ```
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### Website doesn't load in preview
 Many websites block iframe embedding via `X-Frame-Options` or CSP headers. The crawler will still work when you run the task - it uses a headless browser.
@@ -231,10 +222,6 @@ Many websites block iframe embedding via `X-Frame-Options` or CSP headers. The c
 2. Check bucket name doesn't include `s3://` prefix
 3. Ensure write permissions on the bucket
 
-## 📄 License
+## License
 
 MIT License - See LICENSE file
-
-## 🤝 Contributing
-
-Contributions welcome! Please submit pull requests or open issues for bugs/features.
